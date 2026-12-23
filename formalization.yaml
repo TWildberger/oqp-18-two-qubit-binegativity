@@ -12,8 +12,9 @@ project:
     e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88 and proves OpenQuantumProblem18.qubit_binegativity
     via the Sanpera–Tarrach–Vidal partial-transpose spectrum bound, continuous functional calculus
     rank-1 spectral decomposition, local unitary Schmidt factorization, and a closed-form (3+1)
-    partial-Bell bordered adjugate and degree-4 determinant identity (author-derived algebraic
-    simplification of Ishizaka's two-qubit positivity bound; novelty unknown).
+    partial-Bell bordered adjugate and degree-4 determinant identity (algebraic simplification of
+    Ishizaka's two-qubit positivity bound derived by Gemini Carbon under Tyler Wildberger's
+    direction; novelty unknown).
   authors:
   - Tyler Wildberger
   license: Apache-2.0
@@ -42,8 +43,9 @@ sources:
     PPT-entanglement cost of any two-qubit state equals its logarithmic negativity. The formal proof
     in OQP18Proofs.lean combines Ishizaka's single-negative-eigenvalue decomposition
     sigma^{T_2} = P - mu |psi><psi| and two-qubit Schmidt reduction with a closed-form (3+1)
-    partial-Bell bordered adjugate and degree-4 determinant ring identity (author-derived algebraic
-    simplification of Ishizaka's two-qubit positivity bound; novelty unknown).
+    partial-Bell bordered adjugate and degree-4 determinant ring identity (algebraic simplification
+    of Ishizaka's two-qubit positivity bound derived by Gemini Carbon under Tyler Wildberger's
+    direction; novelty unknown).
 - title: 'Asymptotic relative entropy of entanglement for orthogonally invariant states'
   authors:
   - Koenraad Audenaert
@@ -105,12 +107,12 @@ fidelity:
   divergences: []
 review:
   status: >-
-    Reviewed for verbatim character-for-character alignment with
+    Tyler Wildberger reviewed the mathematical problem statement, proof account, public exposition,
+    and verbatim character-for-character alignment of OpenQuantumProblem18 with
     FormalConjectures/OpenQuantumProblems/18.lean at google-deepmind/formal-conjectures commit
-    e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88, zero Challenge-vs-Solution constant AST mismatches,
-    strict separation of the comparator-selected public theorem OpenQuantumProblem18.qubit_binegativity
-    from internal proof module OQP18Proofs.lean, and standard axiom footprint
-    [propext, Classical.choice, Quot.sound].
+    e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88, and inspected the compile-time Audit.lean axiom
+    check, Challenge-vs-Solution constant AST parity verification, and external leanchecker --fresh
+    Solution replay executed by Gemini Carbon.
   reviewers:
   - Tyler Wildberger
 alignment:
@@ -124,6 +126,7 @@ alignment:
       Proves unconditionally that (partialTranspose (cfc (fun x : R => |x|) (partialTranspose sigma))).PosSemidef
       for every two-qubit density matrix sigma : Matrix (Fin 2 x Fin 2) (Fin 2 x Fin 2) C, using
       Ishizaka's single-negative-eigenvalue decomposition together with a closed-form (3+1)
-      partial-Bell bordered adjugate and degree-4 determinant ring identity (author-derived algebraic
-      simplification of Ishizaka's two-qubit positivity bound; novelty unknown).
+      partial-Bell bordered adjugate and degree-4 determinant ring identity (algebraic
+      simplification of Ishizaka's two-qubit positivity bound derived by Gemini Carbon under Tyler
+      Wildberger's direction; novelty unknown).
 acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Koenraad Audenaert, Bart De Moor, Karl Gerd H. Vollbrecht, Reinhard F. Werner, Satoshi Ishizaka, Anna Sanpera, Rolf Tarrach, and Guifré Vidal.
