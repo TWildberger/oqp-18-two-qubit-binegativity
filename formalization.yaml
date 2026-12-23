@@ -1,0 +1,129 @@
+version: v0.4
+project:
+  name: 'Open Quantum Problem #18: Qubit Bi-Negativity (Ishizaka''s Two-Qubit Positivity Theorem)'
+  description: >-
+    Unconditional Lean 4.36.0 stock-Mathlib formalization of Open Quantum Problem 18 (Qubit
+    bi-negativity), introduced by Audenaert, De Moor, Vollbrecht, and Werner (2002) and solved by
+    Ishizaka (2004, Phys. Rev. A 69, 020301(R)): for every two-qubit density matrix sigma on
+    C^2 tensor C^2, the bi-negativity |sigma^{T_2}|^{T_2} is positive semidefinite. Copies all
+    upstream definitions and helper theorems (IsDensityMatrix, partialTranspose,
+    partialTranspose_partialTranspose, IsHermitian.partialTranspose) verbatim from
+    FormalConjectures/OpenQuantumProblems/18.lean at google-deepmind/formal-conjectures commit
+    e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88 and proves OpenQuantumProblem18.qubit_binegativity
+    via the Sanpera–Tarrach–Vidal partial-transpose spectrum bound, continuous functional calculus
+    rank-1 spectral decomposition, local unitary Schmidt factorization, and a closed-form (3+1)
+    partial-Bell bordered adjugate and degree-4 determinant identity (author-derived algebraic
+    simplification of Ishizaka's two-qubit positivity bound; novelty unknown).
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - quant-ph
+  - math-ph
+  msc2020:
+  - '81P40'
+  - '15A45'
+  - '15B57'
+  - '68V20'
+sources:
+- title: 'Binegativity and geometry of entangled states in two qubits'
+  authors:
+  - Satoshi Ishizaka
+  type: paper
+  relationship: formalizes
+  id: https://arxiv.org/abs/quant-ph/0308056
+  location: 'Physical Review A, Vol. 69 (2004), 020301(R)'
+  note: >-
+    Proves that the bi-negativity |sigma^{T_2}|^{T_2} is positive semidefinite for every two-qubit
+    quantum state sigma, resolving Open Quantum Problem 18 and establishing that the exact
+    PPT-entanglement cost of any two-qubit state equals its logarithmic negativity. The formal proof
+    in OQP18Proofs.lean combines Ishizaka's single-negative-eigenvalue decomposition
+    sigma^{T_2} = P - mu |psi><psi| and two-qubit Schmidt reduction with a closed-form (3+1)
+    partial-Bell bordered adjugate and degree-4 determinant ring identity (author-derived algebraic
+    simplification of Ishizaka's two-qubit positivity bound; novelty unknown).
+- title: 'Asymptotic relative entropy of entanglement for orthogonally invariant states'
+  authors:
+  - Koenraad Audenaert
+  - Bart De Moor
+  - Karl Gerd H. Vollbrecht
+  - Reinhard F. Werner
+  type: paper
+  relationship: background
+  id: https://arxiv.org/abs/quant-ph/0204143
+  location: 'Physical Review A, Vol. 66 (2002), 032310'
+  note: >-
+    Background reference introducing the bi-negativity operator |sigma^{T_2}|^{T_2} and posing the
+    positivity problem for two-qubit states in connection with the Rains bound and asymptotic
+    relative entropy of entanglement.
+- title: 'Qubit bi-negativity (Open Quantum Problem 18)'
+  authors:
+  - Otfried Gühne
+  - Karol Życzkowski
+  type: web
+  relationship: formalizes
+  id: https://oqp.iqoqi.oeaw.ac.at/qubit-bi-negativity
+  location: 'IQOQI Vienna Open Quantum Problems, Problem 18'
+  note: >-
+    Records Open Quantum Problem 18 (positivity of |sigma^{T_2}|^{T_2} for every two-qubit state
+    sigma) and its affirmative resolution by Ishizaka (2004).
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88/FormalConjectures/OpenQuantumProblems/18.lean
+  relationship: formalizes_conjecture_from
+  note: >-
+    Matches OpenQuantumProblem18.IsDensityMatrix, OpenQuantumProblem18.partialTranspose,
+    OpenQuantumProblem18.partialTranspose_partialTranspose,
+    OpenQuantumProblem18.IsHermitian.partialTranspose, and OpenQuantumProblem18.qubit_binegativity
+    character-for-character from google-deepmind/formal-conjectures at commit
+    e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88.
+status:
+  scope: >-
+    Complete unconditional proof of OpenQuantumProblem18.qubit_binegativity over stock Mathlib
+    v4.36.0 (0 placeholders, 0 custom axioms, 0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    framework: Google Antigravity
+    tool_setup: >-
+      Under Tyler Wildberger's direction, Gemini Carbon (running in Google Antigravity) derived the
+      closed-form (3+1) partial-Bell bordered adjugate and degree-4 determinant identity, drafted
+      and iteratively debugged OQP18Proofs.lean and Solution.lean, ran the 120,000-state companion
+      Python numerical audit, and executed compile-time Audit.lean axiom and declaration-skeleton
+      parity checks, check_comparator_parity.lean constant AST verification, and external
+      leanchecker --fresh Solution replay.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for verbatim character-for-character alignment with
+    FormalConjectures/OpenQuantumProblems/18.lean at google-deepmind/formal-conjectures commit
+    e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88, zero Challenge-vs-Solution constant AST mismatches,
+    strict separation of the comparator-selected public theorem OpenQuantumProblem18.qubit_binegativity
+    from internal proof module OQP18Proofs.lean, and standard axiom footprint
+    [propext, Classical.choice, Quot.sound].
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: OpenQuantumProblem18
+  statements:
+  - source: 'Ishizaka (2004), Phys. Rev. A 69, 020301(R) (Open Quantum Problem 18)'
+    lean: OpenQuantumProblem18.qubit_binegativity
+    module: Solution
+    status: proved
+    note: >-
+      Proves unconditionally that (partialTranspose (cfc (fun x : R => |x|) (partialTranspose sigma))).PosSemidef
+      for every two-qubit density matrix sigma : Matrix (Fin 2 x Fin 2) (Fin 2 x Fin 2) C, using
+      Ishizaka's single-negative-eigenvalue decomposition together with a closed-form (3+1)
+      partial-Bell bordered adjugate and degree-4 determinant ring identity (author-derived algebraic
+      simplification of Ishizaka's two-qubit positivity bound; novelty unknown).
+acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Koenraad Audenaert, Bart De Moor, Karl Gerd H. Vollbrecht, Reinhard F. Werner, Satoshi Ishizaka, Anna Sanpera, Rolf Tarrach, and Guifré Vidal.

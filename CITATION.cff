@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it as below."
+title: "Open Quantum Problem #18: Qubit Bi-Negativity (Ishizaka's Two-Qubit Positivity Theorem) in Lean 4.36.0"
+version: 0.1.0
+date-released: 2026-12-23
+license: Apache-2.0
+authors:
+  - family-names: Wildberger
+    given-names: Tyler
+    orcid: "https://orcid.org/0009-0004-8896-0539"
+keywords:
+  - Lean 4
+  - Mathlib
+  - Open Quantum Problems
+  - qubit bi-negativity
+  - partial transpose
+  - continuous functional calculus
+  - Ishizaka theorem
